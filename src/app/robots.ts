@@ -6,7 +6,15 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/dashboard', '/login', '/register', '/verify', '/auth/verify'],
+      disallow: [
+        '/dashboard',
+        '/login',
+        '/register',
+        '/verify',
+        '/auth/verify',
+        '/forgot-password',
+        '/reset-password',
+      ],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

@@ -31,6 +31,14 @@ export const setPasswordSchema = z
     path: ['confirmPassword'],
   });
 
+export const forgotPasswordSchema = z.object({
+  email: z
+    .string()
+    .min(1, { message: 'Email cannot be blank' })
+    .email({ message: 'Email should be valid' }),
+});
+
+export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
 export type LoginFormValues = z.infer<typeof loginSchema>;
 export type RegistrationFormValues = z.infer<typeof registrationSchema>;
 export type SetPasswordFormValues = z.infer<typeof setPasswordSchema>;

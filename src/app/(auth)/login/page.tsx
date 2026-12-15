@@ -79,6 +79,15 @@ export default function LoginPage() {
           />
         </Field>
 
+        <p className="text-right text-small">
+          <Link
+            href="/forgot-password"
+            className="font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            Forgot password?
+          </Link>
+        </p>
+
         <Button type="submit" className="w-full" disabled={isSubmitting} aria-busy={isSubmitting}>
           {isSubmitting && <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />}
           Sign in
