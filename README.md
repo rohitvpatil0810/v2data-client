@@ -17,7 +17,7 @@ Design rules live in `.agents/skills/v2data-ui-design/SKILL.md` and
 
 ## Backend
 
-The client talks to the Spring Boot API in [v2data](https://github.com/rohitvpatil0810/v2data) (`../v2data` locally):
+The client talks to the Spring Boot API in [v2data](https://github.com/rohitvpatil0810/v2data):
 
 - Base URL from `NEXT_PUBLIC_API_BASE_URL` (default `http://localhost:8080/api`)
 - Envelope: `{message, data, error, timestamp}`
