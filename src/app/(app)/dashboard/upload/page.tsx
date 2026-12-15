@@ -103,7 +103,11 @@ export default function UploadPage() {
         </p>
       )}
 
-      <form onSubmit={onSubmit} noValidate className="mt-8 space-y-6">
+      <form
+        onSubmit={onSubmit}
+        noValidate
+        className="mt-8 space-y-6 rounded-lg border border-line bg-white p-6 md:p-8"
+      >
         <Field id="audio" label="Recording" required error={errors.audio?.message}>
           <div
             onDragOver={(event) => {
@@ -113,7 +117,7 @@ export default function UploadPage() {
             onDragLeave={() => setDragging(false)}
             onDrop={onDrop}
             className={cn(
-              'rounded-lg border-2 border-dashed border-line-strong bg-white p-8 text-center transition-colors duration-150',
+              'rounded-lg border-2 border-dashed border-line-strong bg-paper p-8 text-center transition-colors duration-150',
               dragging && 'border-primary bg-mist',
             )}
           >
@@ -163,7 +167,8 @@ export default function UploadPage() {
         >
           <Textarea
             id="notes"
-            rows={4}
+            rows={3}
+            className="resize-y"
             placeholder="Anything to add for this recording"
             aria-describedby={errors.notes ? 'notes-error' : 'notes-hint'}
             invalid={Boolean(errors.notes)}
@@ -196,7 +201,7 @@ export default function UploadPage() {
           </p>
         )}
 
-        <Button type="submit" disabled={busy || !selectedFile} aria-busy={busy}>
+        <Button type="submit" disabled={busy} aria-busy={busy}>
           {busy && <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />}
           {stage === 'uploading'
             ? 'Uploading…'

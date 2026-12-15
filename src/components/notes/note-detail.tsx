@@ -4,16 +4,16 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, LoaderCircle, Trash2, XCircle } from 'lucide-react';
+import { ArrowLeft, FileAudio, LoaderCircle, Trash2, XCircle } from 'lucide-react';
 import { getFileSignedUrl } from '@/lib/api/files';
 import { deleteNote, getNote } from '@/lib/api/notes';
 import { formatDateTime } from '@/lib/format';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/notes/status-badge';
 
-function TextBlock({ heading, text }: { heading: string; text: string }) {
+function TextPanel({ heading, text }: { heading: string; text: string }) {
   return (
-    <section aria-label={heading}>
+    <section aria-label={heading} className="rounded-lg border border-line bg-white p-6 md:p-8">
       <h2 className="font-display text-h2 font-semibold text-ink">{heading}</h2>
       <p className="mt-4 max-w-prose text-body whitespace-pre-line text-ink">{text}</p>
     </section>
@@ -69,7 +69,7 @@ export function NoteDetail() {
 
   if (noteQuery.isPending) {
     return (
-      <div aria-busy="true">
+      <div aria-busy="true" className="max-w-3xl">
         <span className="sr-only">Loading note</span>
         <div className="h-9 w-1/2 rounded-md bg-mist motion-safe:animate-pulse" />
         <div className="mt-6 h-4 w-1/3 rounded bg-mist motion-safe:animate-pulse" />
@@ -84,7 +84,7 @@ export function NoteDetail() {
 
   if (noteQuery.isError || !note) {
     return (
-      <div className="rounded-lg border border-line bg-white p-6">
+      <div className="max-w-3xl rounded-lg border border-line bg-white p-6">
         <h1 className="font-display text-h2 font-semibold text-ink">Note could not be loaded</h1>
         <p className="mt-2 text-body text-muted">
           {noteQuery.error instanceof Error
@@ -104,9 +104,10 @@ export function NoteDetail() {
   }
 
   const signedUrl = signedUrlQuery.data?.signedURL ?? null;
+  const title = note.originalFilename.replace(/\.[^.]+$/, '');
 
   return (
-    <>
+    <div className="max-w-3xl">
       <Link
         href="/dashboard"
         className="inline-flex items-center gap-2 font-display text-body font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -115,12 +116,15 @@ export function NoteDetail() {
         All notes
       </Link>
 
-      <div className="mt-6 flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="font-display text-h1 font-semibold break-words text-ink">
-            {note.originalFilename}
-          </h1>
-          <p className="mt-2 text-small text-muted">{formatDateTime(note.createdAt)}</p>
+      <div className="mt-6 flex items-start gap-4">
+        <span className="grid size-12 shrink-0 place-items-center rounded-md bg-mist text-primary">
+          <FileAudio className="size-5" aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h1 className="font-display text-h2 font-semibold break-words text-ink">{title}</h1>
+          <p className="mt-1.5 text-small text-muted">
+            {note.originalFilename} · {formatDateTime(note.createdAt)}
+          </p>
         </div>
         <StatusBadge status={note.notesStatus} />
       </div>
@@ -155,28 +159,30 @@ export function NoteDetail() {
       )}
 
       {note.notesStatus === 'COMPLETED' && (
-        <div className="mt-10 space-y-12">
+        <div className="mt-8 space-y-6">
           {note.generatedNotes && (
-            <TextBlock heading="Structured notes" text={note.generatedNotes} />
+            <TextPanel heading="Structured notes" text={note.generatedNotes} />
           )}
-          {note.notes && <TextBlock heading="Your notes" text={note.notes} />}
+          {note.notes && <TextPanel heading="Your notes" text={note.notes} />}
           {note.transcription && (
-            <details className="border-t border-line pt-6">
-              <summary className="cursor-pointer font-display text-h3 font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                Transcript
-              </summary>
-              <p className="mt-4 max-w-prose text-body whitespace-pre-line text-ink">
-                {note.transcription}
-              </p>
-            </details>
+            <section aria-label="Transcript" className="rounded-lg border border-line bg-white p-6 md:p-8">
+              <details>
+                <summary className="cursor-pointer font-display text-h3 font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  Transcript
+                </summary>
+                <p className="mt-4 max-w-prose text-body whitespace-pre-line text-ink">
+                  {note.transcription}
+                </p>
+              </details>
+            </section>
           )}
         </div>
       )}
 
-      <section aria-label="Original recording" className="mt-12 border-t border-line pt-6">
+      <section aria-label="Original recording" className="mt-6 rounded-lg border border-line bg-white p-5 md:p-6">
         <h2 className="font-display text-h3 font-semibold text-ink">Original recording</h2>
         {signedUrl ? (
-          <audio controls src={signedUrl} className="mt-4 w-full max-w-2xl" preload="none">
+          <audio controls src={signedUrl} className="mt-4 w-full" preload="none">
             Your browser does not support audio playback.
           </audio>
         ) : signedUrlQuery.isPending ? (
@@ -188,17 +194,25 @@ export function NoteDetail() {
         )}
       </section>
 
-      <section aria-label="Delete note" className="mt-12 border-t border-line pt-6">
+      <section aria-label="Delete note" className="mt-10 border-t border-line pt-6">
         {deleteError && (
           <p role="alert" className="mb-4 text-small font-medium text-ink">
             {deleteError}
           </p>
         )}
         {!confirmingDelete ? (
-          <Button variant="secondary" onClick={() => setConfirmingDelete(true)}>
-            <Trash2 className="size-4" aria-hidden="true" />
-            Delete note
-          </Button>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="font-display text-h3 font-semibold text-ink">Delete this note</h2>
+              <p className="mt-1 text-small text-muted">
+                Deletes the note and its stored recording. This cannot be undone.
+              </p>
+            </div>
+            <Button variant="secondary" onClick={() => setConfirmingDelete(true)}>
+              <Trash2 className="size-4" aria-hidden="true" />
+              Delete note
+            </Button>
+          </div>
         ) : (
           <div className="rounded-lg border border-line bg-white p-6">
             <h2 className="font-display text-h3 font-semibold text-ink">
@@ -227,6 +241,6 @@ export function NoteDetail() {
           </div>
         )}
       </section>
-    </>
+    </div>
   );
 }
