@@ -1,6 +1,6 @@
 import {
   AudioLines,
-  Braces,
+  Hourglass,
   ListChecks,
   MailCheck,
   ShieldCheck,
@@ -17,33 +17,33 @@ export interface Feature {
 export const FEATURES: readonly Feature[] = [
   {
     title: 'Upload a recording',
-    body: 'Send an audio file from the browser. The backend validates the file content before anything is stored.',
+    body: 'Choose an audio file from your device and upload it here. You will see progress while it uploads.',
     icon: Upload,
   },
   {
-    title: 'Transcription that keeps the words',
-    body: 'Speech to text runs through Cloudflare Workers AI, using the Whisper large v3 Turbo model named in the backend README.',
+    title: 'From speech to text',
+    body: 'Your recording is transcribed into readable text, in the language you spoke.',
     icon: AudioLines,
   },
   {
-    title: 'Structured notes',
-    body: 'The transcript is turned into titled notes with the decisions and action items separated out, ready to read or search.',
+    title: 'Notes you can scan',
+    body: 'The transcript is turned into a titled, structured summary, with decisions and action items separated out so they are easy to find later.',
     icon: ListChecks,
   },
   {
-    title: 'Storage with signed links',
-    body: 'Recordings are stored in Cloudflare R2. Downloads use short-lived signed URLs tied to your account, not public links.',
+    title: 'Private to your account',
+    body: 'Your recordings and notes belong to your account. Only you can open them when you are signed in.',
     icon: ShieldCheck,
   },
   {
-    title: 'Email-verified accounts',
-    body: 'Accounts confirm their email address before sign in, and sessions use short-lived access tokens with refresh tokens.',
+    title: 'Verified sign-in',
+    body: 'Confirm your email address once when you create your account, then sign in securely whenever you return.',
     icon: MailCheck,
   },
   {
-    title: 'An API you can inspect',
-    body: 'The Spring Boot backend publishes OpenAPI documentation, so request and response shapes are never guesswork.',
-    icon: Braces,
+    title: 'Made for long recordings',
+    body: 'From a quick voice note to a full lecture, long recordings are turned into one complete transcript and a set of notes.',
+    icon: Hourglass,
   },
 ] as const;
 

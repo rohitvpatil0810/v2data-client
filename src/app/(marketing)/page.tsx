@@ -44,7 +44,7 @@ export default function HomePage() {
             Upload, transcribe, then read the notes
           </h2>
           <p className="mt-4 text-lead text-muted">
-            Three parts of one flow, built on a Spring Boot API and Cloudflare Workers AI.
+            Three parts of one flow, from a recording file to notes you can use.
           </p>
         </div>
         <FeaturesGrid items={FEATURES.slice(0, 3)} />

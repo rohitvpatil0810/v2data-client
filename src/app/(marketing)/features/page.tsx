@@ -6,24 +6,24 @@ import { Section } from '@/components/ui/section';
 export const metadata: Metadata = {
   title: 'Features',
   description:
-    'Upload audio in the browser, transcribe it with Cloudflare Workers AI, and read structured notes stored in Cloudflare R2 behind signed links.',
+    'Upload audio recordings and get back a transcript, structured notes, and a summarized title, private to your account.',
 };
 
 const handling = [
   {
-    term: 'Storage',
+    term: 'Your recordings',
     definition:
-      'Recordings are stored in Cloudflare R2 against your account after the backend validates that the uploaded content is audio.',
+      'Your original recording is kept with your note so you can play it back anytime.',
   },
   {
-    term: 'Access',
+    term: 'Private by default',
     definition:
-      'Playback uses signed URLs issued for your account. Recordings are not published at public links.',
+      'Your recordings and notes are private to your account. Nobody else can open them from your sign-in, and they are never published at public links.',
   },
   {
-    term: 'Deletion',
+    term: 'Deleting',
     definition:
-      'Deleting a note from the workspace removes the note record. File deletion is available from the same account area.',
+      'Deleting a note also deletes its recording. There is no recycle bin, so deleting cannot be undone.',
   },
 ] as const;
 
@@ -37,8 +37,8 @@ export default function FeaturesPage() {
             Everything between recording and notes
           </h1>
           <p className="mt-4 text-lead text-muted">
-            v2data is a Spring Boot API with a browser workspace: upload audio, follow the
-            transcription status, then read the structured notes.
+            A simple workspace for recordings: upload audio, follow progress, and read
+            the finished notes.
           </p>
         </div>
       </Section>

@@ -3,9 +3,9 @@ import { Button } from '@/components/ui/button';
 import { Section } from '@/components/ui/section';
 
 const facts = [
-  { label: 'Transcription', value: 'Cloudflare Workers AI' },
-  { label: 'Storage', value: 'Cloudflare R2, signed links' },
-  { label: 'Accounts', value: 'Email verification, then sign in' },
+  { label: 'You provide', value: 'An audio recording' },
+  { label: 'You get', value: 'A transcript, structured notes, and a title' },
+  { label: 'Privacy', value: 'Only you can access your recordings' },
 ] as const;
 
 const sampleNotes = [

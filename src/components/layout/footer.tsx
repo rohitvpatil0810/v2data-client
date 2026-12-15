@@ -66,7 +66,7 @@ export function Footer() {
                   href={BACKEND_REPO_URL}
                   className="text-small underline-offset-4 hover:underline"
                 >
-                  Backend on GitHub
+                  GitHub
                 </a>
               </li>
             </ul>

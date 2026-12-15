@@ -4,12 +4,12 @@ const steps = [
   {
     step: 'Step 1',
     title: 'Upload a recording',
-    body: 'Choose an audio file in the workspace. The file is validated, then stored against your account.',
+    body: 'Choose an audio file from your device. It is saved privately to your account.',
   },
   {
     step: 'Step 2',
     title: 'Transcription and notes',
-    body: 'The backend queues the recording, transcribes it, and structures the transcript into notes. Status is shown while it runs.',
+    body: 'Your recording is transcribed and structured into notes. You can watch its progress while it runs.',
   },
   {
     step: 'Step 3',

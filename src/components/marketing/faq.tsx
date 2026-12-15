@@ -4,17 +4,17 @@ const faqs = [
   {
     question: 'What happens to my recordings?',
     answer:
-      'Recordings are uploaded to the backend and stored in Cloudflare R2 against your account. Playback uses signed URLs issued for your account, and you can delete a note and its recording from the workspace.',
+      'Your recording is kept privately with your account so you can play it back from the note. Only you can open it when you are signed in, and deleting a note also deletes its recording.',
   },
   {
     question: 'How long does transcription take?',
     answer:
-      'It depends on the length of the recording and the current queue. The workspace shows each note as queued, processing, completed, or failed, and updates the status while work is running.',
+      'It depends on the length of the recording and how busy transcription is. Your note shows whether it is waiting, being transcribed, ready, or failed, and updates while work is running.',
   },
   {
     question: 'Which audio files can I upload?',
     answer:
-      'Any audio file your browser can select. The backend checks the file content before storing it and rejects files that are not audio.',
+      'Any audio file your browser can select, such as a recording from your phone or computer. Files that are not audio are turned away before processing starts.',
   },
   {
     question: 'What does v2data cost?',
