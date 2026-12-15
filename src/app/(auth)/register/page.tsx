@@ -44,8 +44,8 @@ export default function RegisterPage() {
         <h1 className="mt-6 font-display text-h1 font-semibold text-ink">Check your email</h1>
         <p className="mt-3 text-body text-muted">{successMessage}</p>
         <p className="mt-3 text-body text-muted">
-          Open the verification link in that email to finish creating your account, then
-          sign in.
+          Open the verification link in that email to verify your address and set your
+          password, then sign in.
         </p>
         <div className="mt-8">
           <Button href="/login">Sign in</Button>
@@ -58,8 +58,8 @@ export default function RegisterPage() {
     <>
       <h1 className="font-display text-h1 font-semibold text-ink">Create account</h1>
       <p className="mt-3 text-body text-muted">
-        v2data is free while in beta. We will email you a verification link before your
-        first sign in.
+        v2data is free while in beta. We will email you a verification link, and you will
+        choose your password after verifying your email.
       </p>
 
       {serverError && (
@@ -93,25 +93,6 @@ export default function RegisterPage() {
             aria-describedby={errors.email ? 'email-error' : undefined}
             invalid={Boolean(errors.email)}
             {...register('email')}
-          />
-        </Field>
-
-        <Field
-          id="password"
-          label="Password"
-          required
-          hint="Between 6 and 20 characters."
-          error={errors.password?.message}
-        >
-          <Input
-            id="password"
-            type="password"
-            autoComplete="new-password"
-            aria-describedby={
-              errors.password ? 'password-error' : 'password-hint'
-            }
-            invalid={Boolean(errors.password)}
-            {...register('password')}
           />
         </Field>
 
