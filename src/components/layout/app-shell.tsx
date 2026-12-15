@@ -44,8 +44,17 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+function initialsFor(name: string, email: string): string {
+  const source = name.trim() ? name.trim() : email;
+  return source
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join('');
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
-  const { isReady, isAuthenticated, logout } = useAuth();
+  const { isReady, isAuthenticated, user, isLoadingUser, logout } = useAuth();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -80,6 +89,30 @@ export function AppShell({ children }: { children: ReactNode }) {
     </button>
   );
 
+  const identityBlock = isLoadingUser ? (
+    <div className="flex items-center gap-3 px-3 py-2" aria-busy="true">
+      <span className="sr-only">Loading your profile</span>
+      <div className="size-10 shrink-0 rounded-md bg-mist motion-safe:animate-pulse" aria-hidden="true" />
+      <div className="min-w-0 flex-1 space-y-1.5" aria-hidden="true">
+        <div className="h-3 w-2/3 rounded bg-mist motion-safe:animate-pulse" />
+        <div className="h-3 w-full rounded bg-mist motion-safe:animate-pulse" />
+      </div>
+    </div>
+  ) : user ? (
+    <div className="flex items-center gap-3 px-3 py-2">
+      <span
+        className="grid size-10 shrink-0 place-items-center rounded-md bg-mist font-display text-small font-semibold text-primary"
+        aria-hidden="true"
+      >
+        {initialsFor(user.name, user.email)}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-display text-small font-semibold text-ink">{user.name}</span>
+        <span className="block truncate text-small text-muted">{user.email}</span>
+      </span>
+    </div>
+  ) : null;
+
   return (
     <div className="flex flex-1 flex-col lg:flex-row">
       <aside className="sticky top-0 hidden w-64 shrink-0 flex-col border-r border-line bg-paper lg:flex lg:h-screen">
@@ -94,7 +127,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             <NavLinks />
           </div>
         </nav>
-        <div className="border-t border-line p-3">{signOutButton}</div>
+        <div className="border-t border-line p-3">
+          {identityBlock}
+          {signOutButton}
+        </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -119,6 +155,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <p className="px-3 pt-1 pb-2 text-small font-semibold text-muted">Workspace</p>
               <div className="space-y-1">
                 <NavLinks onNavigate={() => setMenuOpen(false)} />
+                {identityBlock}
                 {signOutButton}
               </div>
             </nav>

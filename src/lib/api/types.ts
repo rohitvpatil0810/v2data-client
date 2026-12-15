@@ -28,6 +28,14 @@ export interface RefreshTokenRequest {
   refreshToken: string;
 }
 
+export interface CurrentUser {
+  id: number;
+  name: string;
+  email: string;
+  isEmailVerified: boolean;
+  createdAt: string;
+}
+
 export interface FileUploadResponse {
   id: number;
   originalFilename: string;

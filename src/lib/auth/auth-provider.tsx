@@ -7,7 +7,10 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { logout as logoutRequest } from '@/lib/api/auth';
+import { getCurrentUser } from '@/lib/api/users';
+import type { CurrentUser } from '@/lib/api/types';
 import {
   TOKENS_CHANGED_EVENT,
   clearTokens,
@@ -20,6 +23,8 @@ interface AuthContextValue {
   accessToken: string | null;
   isAuthenticated: boolean;
   isReady: boolean;
+  user: CurrentUser | null;
+  isLoadingUser: boolean;
   login: (accessToken: string, refreshToken: string) => void;
   logout: () => Promise<void>;
 }
@@ -59,6 +64,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
   const isReady = useSyncExternalStore(subscribeToNothing, getIsReady, getServerIsReady);
 
+  const currentUserQuery = useQuery({
+    queryKey: ['current-user', accessToken],
+    queryFn: () => getCurrentUser(),
+    enabled: accessToken !== null,
+    retry: false,
+  });
+
   const login = useCallback((nextAccessToken: string, nextRefreshToken: string) => {
     setTokens(nextAccessToken, nextRefreshToken);
   }, []);
@@ -76,7 +88,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ accessToken, isAuthenticated: accessToken !== null, isReady, login, logout }}
+      value={{
+        accessToken,
+        isAuthenticated: accessToken !== null,
+        isReady,
+        user: currentUserQuery.data ?? null,
+        isLoadingUser: accessToken !== null && currentUserQuery.isPending,
+        login,
+        logout,
+      }}
     >
       {children}
     </AuthContext.Provider>
