@@ -379,11 +379,14 @@ React Hook Form and Zod schemas that mirror the backend DTO validation.
 
 ### Logo
 
-- Typographic wordmark only until the owner approves a symbol: "v2data" in
-  Manrope 700, primary on light, paper on dark, rendered as HTML text. No
-  invented symbol, no waveform logo, no microphone iconography. Any symbol
-  requires owner approval before shipping, and must never read as a generic
-  "AI voice" cliché.
+- Approved monogram (owner-requested, `docs/logo.md`): a lowercase `v2`
+  drawn as two strokes at one weight, `v` at x-height in primary on light
+  grounds (paper on dark), `2` in signal. The lockup pairs the mark with the
+  wordmark "v2data" in Manrope 700 rendered as HTML text, never outlined.
+  Product UI uses the no-tile mark. The primary-deep tile version is for
+  favicon and app icon only. No further symbols (microphones, waveform
+  decoration, sparkles) without owner approval, and the mark must never read
+  as a generic "AI voice" cliché.
 
 ## 7. SEO and content presentation (visual rules)
 
