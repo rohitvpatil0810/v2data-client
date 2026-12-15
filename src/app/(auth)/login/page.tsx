@@ -13,6 +13,7 @@ import { loginSchema, type LoginFormValues } from '@/lib/validation/auth';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -69,9 +70,8 @@ export default function LoginPage() {
         </Field>
 
         <Field id="password" label="Password" required error={errors.password?.message}>
-          <Input
+          <PasswordInput
             id="password"
-            type="password"
             autoComplete="current-password"
             aria-describedby={errors.password ? 'password-error' : undefined}
             invalid={Boolean(errors.password)}

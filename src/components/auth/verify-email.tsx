@@ -11,7 +11,7 @@ import { handleApiError } from '@/lib/form-errors';
 import { setPasswordSchema, type SetPasswordFormValues } from '@/lib/validation/auth';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 
 type VerifyState =
   | { status: 'verifying' }
@@ -124,9 +124,8 @@ function VerifyContent() {
             hint="Between 6 and 20 characters."
             error={errors.password?.message}
           >
-            <Input
+            <PasswordInput
               id="password"
-              type="password"
               autoComplete="new-password"
               aria-describedby={errors.password ? 'password-error' : 'password-hint'}
               invalid={Boolean(errors.password)}
@@ -140,9 +139,9 @@ function VerifyContent() {
             required
             error={errors.confirmPassword?.message}
           >
-            <Input
+            <PasswordInput
               id="confirmPassword"
-              type="password"
+              toggleLabel="confirm password"
               autoComplete="new-password"
               aria-describedby={errors.confirmPassword ? 'confirmPassword-error' : undefined}
               invalid={Boolean(errors.confirmPassword)}
