@@ -7,7 +7,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, FileAudio, LoaderCircle, Trash2, XCircle } from 'lucide-react';
 import { getFileSignedUrl } from '@/lib/api/files';
 import { deleteNote, getNote } from '@/lib/api/notes';
-import { formatDateTime } from '@/lib/format';
+import { formatDateTime, formatLanguage } from '@/lib/format';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/notes/status-badge';
 
@@ -106,9 +106,13 @@ export function NoteDetail() {
   const signedUrl = signedUrlQuery.data?.signedURL ?? null;
   const generatedTitle = note.title?.trim();
   const title = generatedTitle ? generatedTitle : note.originalFilename.replace(/\.[^.]+$/, '');
-  const metadata = generatedTitle
-    ? `${note.originalFilename} · ${formatDateTime(note.createdAt)}`
-    : formatDateTime(note.createdAt);
+  const metadata = [
+    generatedTitle ? note.originalFilename : null,
+    note.detectedLanguage ? formatLanguage(note.detectedLanguage) : null,
+    formatDateTime(note.createdAt),
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <div className="max-w-3xl">

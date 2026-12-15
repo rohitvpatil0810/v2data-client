@@ -82,7 +82,10 @@ function DashboardContent() {
 
   const data = notesQuery.data;
   const visible = (data?.content ?? []).filter((note) =>
-    queryText ? note.originalFilename.toLowerCase().includes(queryText) : true,
+    queryText
+      ? note.originalFilename.toLowerCase().includes(queryText) ||
+        (note.title?.toLowerCase().includes(queryText) ?? false)
+      : true,
   );
 
   return (
@@ -132,7 +135,7 @@ function DashboardContent() {
         <div className="mt-10 border-t-2 border-primary pt-8">
           <h2 className="font-display text-h2 font-semibold text-ink">No recordings match that search</h2>
           <p className="mt-3 text-body text-ink">
-            Search covers file names on this page. Clear the search to see every recording.
+            Search covers titles and file names on this page. Clear the search to see every recording.
           </p>
           <Link
             href="/dashboard"

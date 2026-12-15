@@ -61,6 +61,7 @@ export interface NotesRequestResponse {
 export interface NoteWithFile {
   id: number;
   title: string | null;
+  detectedLanguage: string | null;
   notes: string | null;
   transcription: string | null;
   generatedNotes: string | null;
