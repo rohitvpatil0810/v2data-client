@@ -22,5 +22,19 @@ export const registrationSchema = z.object({
     .max(20, { message: 'Password must be between 6 and 20 characters' }),
 });
 
+export const setPasswordSchema = z
+  .object({
+    password: z
+      .string()
+      .min(6, { message: 'Password must be between 6 and 20 characters' })
+      .max(20, { message: 'Password must be between 6 and 20 characters' }),
+    confirmPassword: z.string().min(1, { message: 'Confirm your password' }),
+  })
+  .refine((values) => values.password === values.confirmPassword, {
+    message: 'Passwords do not match',
+    path: ['confirmPassword'],
+  });
+
 export type LoginFormValues = z.infer<typeof loginSchema>;
 export type RegistrationFormValues = z.infer<typeof registrationSchema>;
+export type SetPasswordFormValues = z.infer<typeof setPasswordSchema>;

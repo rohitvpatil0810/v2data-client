@@ -2,18 +2,25 @@
 
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { CheckCircle2, LoaderCircle, XCircle } from 'lucide-react';
-import { verifyEmail } from '@/lib/api/auth';
+import { setPasswordAfterVerification, verifyEmail } from '@/lib/api/auth';
 import { ApiError } from '@/lib/api/client';
+import { handleApiError } from '@/lib/form-errors';
+import { setPasswordSchema, type SetPasswordFormValues } from '@/lib/validation/auth';
 import { Button } from '@/components/ui/button';
+import { Field } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 
 type VerifyState =
   | { status: 'verifying' }
+  | { status: 'setPassword' }
   | { status: 'verified'; message: string }
   | { status: 'failed'; message: string };
 
 let verifyInFlight: Promise<string> | null = null;
-let verifiedToken: string | null = null;
+let peekValidatedToken: string | null = null;
 
 function VerifyingState() {
   return (
@@ -35,19 +42,29 @@ function VerifyContent() {
         message: 'This verification link is missing its token. Register again to receive a new email.',
       };
     }
-    if (verifiedToken === token) {
-      return { status: 'verified', message: 'Email verified successfully' };
+    if (peekValidatedToken === token) {
+      return { status: 'setPassword' };
     }
     return { status: 'verifying' };
   });
 
+  const [serverError, setServerError] = useState<string | null>(null);
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<SetPasswordFormValues>({
+    resolver: zodResolver(setPasswordSchema),
+  });
+
   useEffect(() => {
-    if (!token || verifiedToken === token) return;
+    if (!token || peekValidatedToken === token) return;
     verifyInFlight ??= verifyEmail(token);
     verifyInFlight
-      .then((message) => {
-        verifiedToken = token;
-        setState({ status: 'verified', message });
+      .then(() => {
+        peekValidatedToken = token;
+        setState({ status: 'setPassword' });
       })
       .catch((error: unknown) => {
         verifyInFlight = null;
@@ -61,8 +78,85 @@ function VerifyContent() {
       });
   }, [token]);
 
+  const onSetPassword = handleSubmit(async (values) => {
+    if (!token) return;
+    setServerError(null);
+    try {
+      const message = await setPasswordAfterVerification(token, values.password);
+      setState({ status: 'verified', message });
+    } catch (error) {
+      const message = handleApiError(error, setError);
+      if (error instanceof ApiError && error.fieldErrors) {
+        setServerError(message);
+      } else {
+        setState({ status: 'failed', message });
+      }
+    }
+  });
+
   if (state.status === 'verifying') {
     return <VerifyingState />;
+  }
+
+  if (state.status === 'setPassword') {
+    return (
+      <>
+        <h1 className="font-display text-h1 font-semibold text-ink">Set your password</h1>
+        <p className="mt-3 text-body text-muted">
+          This link confirmed your email address. Choose the password for your account to
+          finish verifying.
+        </p>
+
+        {serverError && (
+          <p
+            role="alert"
+            className="mt-6 rounded-md border border-line-strong bg-white px-4 py-3 text-small font-medium text-ink"
+          >
+            {serverError}
+          </p>
+        )}
+
+        <form onSubmit={onSetPassword} noValidate className="mt-8 space-y-5">
+          <Field
+            id="password"
+            label="Password"
+            required
+            hint="Between 6 and 20 characters."
+            error={errors.password?.message}
+          >
+            <Input
+              id="password"
+              type="password"
+              autoComplete="new-password"
+              aria-describedby={errors.password ? 'password-error' : 'password-hint'}
+              invalid={Boolean(errors.password)}
+              {...register('password')}
+            />
+          </Field>
+
+          <Field
+            id="confirmPassword"
+            label="Confirm password"
+            required
+            error={errors.confirmPassword?.message}
+          >
+            <Input
+              id="confirmPassword"
+              type="password"
+              autoComplete="new-password"
+              aria-describedby={errors.confirmPassword ? 'confirmPassword-error' : undefined}
+              invalid={Boolean(errors.confirmPassword)}
+              {...register('confirmPassword')}
+            />
+          </Field>
+
+          <Button type="submit" className="w-full" disabled={isSubmitting} aria-busy={isSubmitting}>
+            {isSubmitting && <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />}
+            Set password
+          </Button>
+        </form>
+      </>
+    );
   }
 
   if (state.status === 'verified') {

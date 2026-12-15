@@ -22,6 +22,13 @@ export function verifyEmail(token: string): Promise<string> {
   });
 }
 
+export function setPasswordAfterVerification(token: string, password: string): Promise<string> {
+  return apiRequestMessage('/auth/verify/set-password', {
+    method: 'POST',
+    body: JSON.stringify({ token, password }),
+  });
+}
+
 export function logout(refreshToken: string): Promise<string> {
   return apiRequestMessage('/auth/logout', {
     method: 'POST',
