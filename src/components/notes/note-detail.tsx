@@ -4,10 +4,10 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, FileAudio, LoaderCircle, Trash2, XCircle } from 'lucide-react';
+import { ArrowLeft, FileAudio, LoaderCircle, RotateCcw, Trash2, XCircle } from 'lucide-react';
 import { ApiError } from '@/lib/api/client';
 import { getFileSignedUrl } from '@/lib/api/files';
-import { deleteNote, getNote } from '@/lib/api/notes';
+import { deleteNote, getNote, retryNote } from '@/lib/api/notes';
 import { formatDateTime, formatLanguage } from '@/lib/format';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/notes/status-badge';
@@ -28,6 +28,7 @@ export function NoteDetail() {
   const id = Number(params.id);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [retryError, setRetryError] = useState<string | null>(null);
 
   const noteQuery = useQuery({
     queryKey: ['note', id],
@@ -56,6 +57,22 @@ export function NoteDetail() {
     onError: (error) => {
       setDeleteError(
         error instanceof Error ? error.message : 'Delete failed. Please try again.',
+      );
+    },
+  });
+
+  const retryMutation = useMutation({
+    mutationFn: () => retryNote(id),
+    onSuccess: async () => {
+      setRetryError(null);
+      await queryClient.invalidateQueries({ queryKey: ['note', id] });
+      await queryClient.invalidateQueries({ queryKey: ['notes'] });
+    },
+    onError: (error) => {
+      setRetryError(
+        error instanceof ApiError && error.status === 404
+          ? 'This note could not be found. It may have been deleted.'
+          : 'We could not start processing again. Please try again in a moment.',
       );
     },
   });
@@ -166,9 +183,28 @@ export function NoteDetail() {
             normally, then upload it again. If it keeps failing, try a shorter or
             different recording.
           </p>
-          <Button href="/dashboard/upload" className="mt-5">
-            Upload a recording
-          </Button>
+          {retryError && (
+            <p role="alert" className="mt-4 text-small font-medium text-ink">
+              {retryError}
+            </p>
+          )}
+          <div className="mt-5 flex flex-wrap gap-4">
+            <Button
+              onClick={() => retryMutation.mutate()}
+              disabled={retryMutation.isPending}
+              aria-busy={retryMutation.isPending}
+            >
+              {retryMutation.isPending ? (
+                <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />
+              ) : (
+                <RotateCcw className="size-4" aria-hidden="true" />
+              )}
+              Retry processing
+            </Button>
+            <Button href="/dashboard/upload" variant="secondary">
+              Upload a recording
+            </Button>
+          </div>
         </div>
       )}
 

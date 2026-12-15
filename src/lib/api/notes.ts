@@ -16,6 +16,10 @@ export function getNote(id: number): Promise<NoteWithFile> {
   return apiRequest<NoteWithFile>(`/notes/${id}`);
 }
 
+export function retryNote(id: number): Promise<NotesRequestResponse> {
+  return apiRequest<NotesRequestResponse>(`/notes/${id}/retry`, { method: 'POST' });
+}
+
 export function deleteNote(id: number): Promise<unknown> {
   return apiRequest(`/notes/${id}`, { method: 'DELETE' });
 }
