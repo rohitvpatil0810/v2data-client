@@ -104,7 +104,11 @@ export function NoteDetail() {
   }
 
   const signedUrl = signedUrlQuery.data?.signedURL ?? null;
-  const title = note.originalFilename.replace(/\.[^.]+$/, '');
+  const generatedTitle = note.title?.trim();
+  const title = generatedTitle ? generatedTitle : note.originalFilename.replace(/\.[^.]+$/, '');
+  const metadata = generatedTitle
+    ? `${note.originalFilename} · ${formatDateTime(note.createdAt)}`
+    : formatDateTime(note.createdAt);
 
   return (
     <div className="max-w-3xl">
@@ -122,9 +126,7 @@ export function NoteDetail() {
         </span>
         <div className="min-w-0 flex-1">
           <h1 className="font-display text-h2 font-semibold break-words text-ink">{title}</h1>
-          <p className="mt-1.5 text-small text-muted">
-            {note.originalFilename} · {formatDateTime(note.createdAt)}
-          </p>
+          <p className="mt-1.5 text-small text-muted">{metadata}</p>
         </div>
         <StatusBadge status={note.notesStatus} />
       </div>

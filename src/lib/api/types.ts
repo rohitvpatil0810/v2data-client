@@ -60,6 +60,7 @@ export interface NotesRequestResponse {
 
 export interface NoteWithFile {
   id: number;
+  title: string | null;
   notes: string | null;
   transcription: string | null;
   generatedNotes: string | null;

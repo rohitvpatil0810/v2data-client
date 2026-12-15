@@ -6,7 +6,7 @@ import { StatusBadge } from './status-badge';
 
 /** Editorial list row (SKILL.md section 6): icon tile, title link, real metadata. */
 export function NoteRow({ note }: { note: NoteWithFile }) {
-  const title = note.originalFilename.replace(/\.[^.]+$/, '');
+  const title = note.title?.trim() ? note.title.trim() : note.originalFilename.replace(/\.[^.]+$/, '');
   const preview = note.generatedNotes?.split('\n').find((line) => line.trim())?.trim();
 
   return (
