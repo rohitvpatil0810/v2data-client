@@ -1,22 +1,26 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { Suspense, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-import { FileAudio, Upload } from 'lucide-react';
+import { FileAudio, Search, Upload } from 'lucide-react';
 import { getNotesPage } from '@/lib/api/notes';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { NoteRow } from '@/components/notes/note-row';
 
 const PAGE_SIZE = 10;
 
 function NotesSkeleton() {
   return (
-    <div aria-busy="true" className="mt-8 divide-y divide-line border-y border-line">
+    <div
+      aria-busy="true"
+      className="mt-6 divide-y divide-line rounded-lg border border-line bg-white px-5"
+    >
       <span className="sr-only">Loading notes</span>
       {Array.from({ length: 4 }).map((_, index) => (
-        <div key={index} className="flex items-center gap-4 py-5" aria-hidden="true">
+        <div key={index} className="flex items-center gap-4 py-4" aria-hidden="true">
           <div className="size-12 shrink-0 rounded-md bg-mist motion-safe:animate-pulse" />
           <div className="flex-1 space-y-2">
             <div className="h-4 w-1/3 rounded bg-mist motion-safe:animate-pulse" />
@@ -25,6 +29,38 @@ function NotesSkeleton() {
         </div>
       ))}
     </div>
+  );
+}
+
+function SearchForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [value, setValue] = useState(searchParams.get('q') ?? '');
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const query = value.trim();
+    router.replace(query ? `/dashboard?q=${encodeURIComponent(query)}` : '/dashboard');
+  };
+
+  return (
+    <form onSubmit={onSubmit} role="search" className="relative w-full sm:w-64">
+      <label htmlFor="notes-search" className="sr-only">
+        Search recordings by file name
+      </label>
+      <Search
+        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
+        aria-hidden="true"
+      />
+      <Input
+        id="notes-search"
+        type="search"
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        placeholder="Search recordings"
+        className="bg-white pl-9"
+      />
+    </form>
   );
 }
 
@@ -50,22 +86,25 @@ function DashboardContent() {
   );
 
   return (
-    <>
-      <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className="max-w-4xl">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-h1 font-semibold text-ink">Notes</h1>
           <p className="mt-2 text-body text-muted">Your recordings and their structured notes.</p>
         </div>
-        <Button href="/dashboard/upload">
-          <Upload className="size-4" aria-hidden="true" />
-          Upload recording
-        </Button>
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+          <SearchForm />
+          <Button href="/dashboard/upload">
+            <Upload className="size-4" aria-hidden="true" />
+            Upload recording
+          </Button>
+        </div>
       </div>
 
       {notesQuery.isPending ? (
         <NotesSkeleton />
       ) : notesQuery.isError ? (
-        <div className="mt-8 rounded-lg border border-line bg-white p-6">
+        <div className="mt-6 rounded-lg border border-line bg-white p-6">
           <h2 className="font-display text-h3 font-semibold text-ink">Notes could not be loaded</h2>
           <p className="mt-2 text-body text-muted">
             {notesQuery.error instanceof Error
@@ -104,7 +143,7 @@ function DashboardContent() {
         </div>
       ) : (
         <>
-          <ul className="mt-8 divide-y divide-line border-y border-line">
+          <ul className="mt-6 divide-y divide-line rounded-lg border border-line bg-white px-5">
             {visible.map((note) => (
               <NoteRow key={note.id} note={note} />
             ))}
@@ -133,7 +172,7 @@ function DashboardContent() {
           )}
         </>
       )}
-    </>
+    </div>
   );
 }
 

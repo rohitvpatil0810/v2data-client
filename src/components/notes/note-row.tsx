@@ -6,20 +6,25 @@ import { StatusBadge } from './status-badge';
 
 /** Editorial list row (SKILL.md section 6): icon tile, title link, real metadata. */
 export function NoteRow({ note }: { note: NoteWithFile }) {
+  const title = note.originalFilename.replace(/\.[^.]+$/, '');
+  const preview = note.generatedNotes?.split('\n').find((line) => line.trim())?.trim();
+
   return (
-    <li className="flex items-center gap-4 py-5">
+    <li className="flex items-center gap-4 py-4">
       <span className="grid size-12 shrink-0 place-items-center rounded-md bg-mist text-primary">
         <FileAudio className="size-5" aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
         <Link
           href={`/dashboard/notes/${note.id}`}
+          title={note.originalFilename}
           className="block truncate font-display text-body font-semibold text-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          {note.originalFilename}
+          {title}
         </Link>
-        <span className="mt-1 block truncate text-small text-muted">
-          {note.originalFilename} · {formatDateTime(note.createdAt)}
+        {preview && <span className="mt-0.5 block truncate text-small text-muted">{preview}</span>}
+        <span className="mt-0.5 block truncate text-small text-muted">
+          {formatDateTime(note.createdAt)}
         </span>
       </span>
       <StatusBadge status={note.notesStatus} />
