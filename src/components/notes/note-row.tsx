@@ -8,6 +8,14 @@ import { StatusBadge } from './status-badge';
 export function NoteRow({ note }: { note: NoteWithFile }) {
   const title = note.title?.trim() ? note.title.trim() : note.originalFilename.replace(/\.[^.]+$/, '');
   const preview = note.generatedNotes?.split('\n').find((line) => line.trim())?.trim();
+  const statusHint =
+    note.notesStatus === 'IN_QUEUE'
+      ? 'Waiting to start'
+      : note.notesStatus === 'PROCESSING'
+        ? 'Transcribing your recording…'
+        : note.notesStatus === 'FAILED'
+          ? 'Processing did not finish'
+          : null;
 
   return (
     <li className="flex items-center gap-4 py-4">
@@ -22,7 +30,11 @@ export function NoteRow({ note }: { note: NoteWithFile }) {
         >
           {title}
         </Link>
-        {preview && <span className="mt-0.5 block truncate text-small text-muted">{preview}</span>}
+        {preview ? (
+          <span className="mt-0.5 block truncate text-small text-muted">{preview}</span>
+        ) : statusHint ? (
+          <span className="mt-0.5 block truncate text-small text-muted">{statusHint}</span>
+        ) : null}
         <span className="mt-0.5 block truncate text-small text-muted">
           {formatDateTime(note.createdAt)}
           {note.detectedLanguage ? ` · ${formatLanguage(note.detectedLanguage)}` : ''}

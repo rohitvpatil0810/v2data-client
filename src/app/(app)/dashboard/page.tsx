@@ -110,9 +110,8 @@ function DashboardContent() {
         <div className="mt-6 rounded-lg border border-line bg-white p-6">
           <h2 className="font-display text-h3 font-semibold text-ink">Notes could not be loaded</h2>
           <p className="mt-2 text-body text-muted">
-            {notesQuery.error instanceof Error
-              ? notesQuery.error.message
-              : 'Something went wrong. Please try again.'}
+            We could not load your notes right now. Please check your connection and try
+            again.
           </p>
           <Button variant="secondary" className="mt-5" onClick={() => notesQuery.refetch()}>
             Try again

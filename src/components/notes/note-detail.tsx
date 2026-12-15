@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, FileAudio, LoaderCircle, Trash2, XCircle } from 'lucide-react';
+import { ApiError } from '@/lib/api/client';
 import { getFileSignedUrl } from '@/lib/api/files';
 import { deleteNote, getNote } from '@/lib/api/notes';
 import { formatDateTime, formatLanguage } from '@/lib/format';
@@ -87,9 +88,9 @@ export function NoteDetail() {
       <div className="max-w-3xl rounded-lg border border-line bg-white p-6">
         <h1 className="font-display text-h2 font-semibold text-ink">Note could not be loaded</h1>
         <p className="mt-2 text-body text-muted">
-          {noteQuery.error instanceof Error
-            ? noteQuery.error.message
-            : 'Something went wrong. Please try again.'}
+          {noteQuery.error instanceof ApiError && noteQuery.error.status === 404
+            ? 'This note could not be found. It may have been deleted.'
+            : 'We couldn\'t load this note right now. Please check your connection and try again.'}
         </p>
         <div className="mt-6 flex flex-wrap gap-4">
           <Button variant="secondary" onClick={() => noteQuery.refetch()}>
@@ -136,13 +137,17 @@ export function NoteDetail() {
       </div>
 
       {(note.notesStatus === 'IN_QUEUE' || note.notesStatus === 'PROCESSING') && (
-        <div className="mt-8 flex items-center gap-3 rounded-lg border border-line bg-white p-6" role="status">
-          <LoaderCircle className="size-6 shrink-0 text-primary motion-safe:animate-spin" aria-hidden="true" />
+        <div className="mt-8 flex items-start gap-3 rounded-lg border border-line bg-white p-6" role="status">
+          <LoaderCircle className="mt-1 size-6 shrink-0 text-primary motion-safe:animate-spin" aria-hidden="true" />
           <div>
             <p className="font-display text-body font-semibold text-ink">
-              {note.notesStatus === 'IN_QUEUE' ? 'Queued for transcription.' : 'Transcribing your recording.'}
+              {note.notesStatus === 'IN_QUEUE' ? 'Waiting to start' : 'Transcribing your recording'}
             </p>
-            <p className="mt-1 text-small text-muted">This page updates automatically.</p>
+            <p className="mt-1 text-small text-muted">
+              {note.notesStatus === 'IN_QUEUE'
+                ? 'Your recording is uploaded and in the queue. Transcription will start automatically. You can leave this page and come back later.'
+                : 'We are converting your audio to text and preparing your notes. Longer recordings can take a few minutes. This page updates on its own, and you can close it and return later.'}
+            </p>
           </div>
         </div>
       )}
@@ -152,11 +157,14 @@ export function NoteDetail() {
           <div className="flex items-center gap-3">
             <XCircle className="size-6 shrink-0 text-ink" aria-hidden="true" />
             <h2 className="font-display text-h3 font-semibold text-ink">
-              This recording could not be processed.
+              We could not finish this recording
             </h2>
           </div>
           <p className="mt-3 text-body text-ink">
-            Check that the file is a valid audio recording, then upload it again.
+            This can happen if the file is not a playable audio recording, or if our
+            transcription service was unavailable for a while. Check that the file plays
+            normally, then upload it again. If it keeps failing, try a shorter or
+            different recording.
           </p>
           <Button href="/dashboard/upload" className="mt-5">
             Upload a recording

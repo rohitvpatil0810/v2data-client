@@ -90,8 +90,8 @@ export default function UploadPage() {
     <div className="max-w-2xl">
       <h1 className="font-display text-h1 font-semibold text-ink">Upload a recording</h1>
       <p className="mt-3 text-body text-muted">
-        Audio only. The backend validates the file content, transcribes the recording, and
-        queues structured notes against it.
+        Audio only. We will transcribe your recording and turn it into structured notes you
+        can read and search.
       </p>
 
       {serverError && (
@@ -162,7 +162,7 @@ export default function UploadPage() {
         <Field
           id="notes"
           label="Notes for this recording (optional)"
-          hint="Under 1000 characters. Sent with the notes request to the backend."
+          hint="Under 1000 characters. Added to the notes for this recording."
           error={errors.notes?.message}
         >
           <Textarea
