@@ -1,0 +1,120 @@
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+/*
+ * v2data design tokens.
+ * Source of truth: .agents/skills/v2data-ui-design/SKILL.md (section 3).
+ * Components consume semantic tokens only: no arbitrary hex/spacing values.
+ *
+ * Contrast (WCAG relative luminance, measured):
+ * - primary on white 8.80:1, on paper 7.87:1, on mist 7.17:1
+ * - white on primary-deep 11.85:1, paper on primary-deep 10.60:1
+ * - ink on paper 13.74:1, on mist 12.51:1
+ * - muted #59655F: 6.08:1 on white, 5.44:1 on paper, 4.96:1 on mist (AA)
+ * - signal-deep #75551B: 6.84:1 on white, 6.12:1 on paper, 5.57:1 on mist
+ * - signal #A67B35: 3.41:1 on paper: decoration only, never text.
+ * - line #DBD8CB is decorative dividers only; line-strong is for input borders.
+ */
+@theme {
+  /* Colour */
+  --color-primary: #2c4f5e;
+  --color-primary-deep: #1e3b47;
+  --color-mist: #eae8df;
+  --color-paper: #f5f2eb;
+  --color-signal: #a67b35;
+  --color-signal-deep: #75551b;
+  --color-ink: #1e262b;
+  --color-muted: #59655f;
+  --color-line: #dbd8cb;
+  --color-line-strong: #7c8478;
+  --color-white: #ffffff;
+
+  /* Typography: Manrope for display/headings/UI emphasis, Inter for body. */
+  --font-display: 'Manrope Variable', 'Manrope', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.1;
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 1.15;
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 1.2;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.3;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --tracking-eyebrow: 0.14em;
+
+  /* Layout */
+  --container-site: 75rem;
+  --container-prose: 42.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+
+  body {
+    @apply bg-paper font-body text-body text-ink antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-mist);
+  }
+}
+
+@layer components {
+  /* Site container: 1200px max, fluid gutters. Widths from SKILL.md section 5. */
+  .container-site {
+    margin-inline: auto;
+    width: min(var(--container-site), 100% - 2.5rem);
+  }
+
+  .container-prose {
+    margin-inline: auto;
+    width: min(var(--container-prose), 100% - 2.5rem);
+  }
+
+  /* Standard section rhythm (SKILL.md section 5). */
+  .section {
+    padding-block: 4rem;
+  }
+
+  @media (width >= 48rem) {
+    .section {
+      padding-block: 6rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .section {
+      padding-block: 7.5rem;
+    }
+  }
+
+  /* Eyebrow label: one per section, sparingly. */
+  .eyebrow {
+    @apply font-display text-eyebrow font-semibold tracking-eyebrow text-primary uppercase;
+  }
+}
