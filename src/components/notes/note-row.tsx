@@ -7,7 +7,10 @@ import { StatusBadge } from './status-badge';
 /** Editorial list row (SKILL.md section 6): icon tile, title link, real metadata. */
 export function NoteRow({ note }: { note: NoteWithFile }) {
   const title = note.title?.trim() ? note.title.trim() : note.originalFilename.replace(/\.[^.]+$/, '');
-  const preview = note.generatedNotes?.split('\n').find((line) => line.trim())?.trim();
+  const preview = note.generatedNotes
+    ?.split('\n')
+    .map((line) => line.trim().replace(/^([-*•])\s+/, ''))
+    .find((line) => line && line.toLowerCase() !== title.toLowerCase());
   const statusHint =
     note.notesStatus === 'IN_QUEUE'
       ? 'Waiting to start'

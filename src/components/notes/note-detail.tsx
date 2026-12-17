@@ -1,22 +1,78 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, FileAudio, LoaderCircle, RotateCcw, Trash2, XCircle } from 'lucide-react';
+import { ArrowLeft, Check, Copy, FileAudio, LoaderCircle, RotateCcw, Trash2, XCircle } from 'lucide-react';
 import { ApiError } from '@/lib/api/client';
 import { getFileSignedUrl } from '@/lib/api/files';
 import { deleteNote, getNote, retryNote } from '@/lib/api/notes';
 import { formatDateTime, formatLanguage } from '@/lib/format';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/notes/status-badge';
+import { StructuredNotesText } from '@/components/notes/structured-notes-text';
 
-function TextPanel({ heading, text }: { heading: string; text: string }) {
+function CopyNotesButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!copied && !failed) return;
+    const timer = setTimeout(() => {
+      setCopied(false);
+      setFailed(false);
+    }, 2_000);
+    return () => clearTimeout(timer);
+  }, [copied, failed]);
+
+  const onCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setFailed(false);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+      setFailed(true);
+    }
+  };
+
+  return (
+    <Button type="button" variant="secondary" onClick={onCopy} aria-live="polite">
+      {copied ? (
+        <Check className="size-4" aria-hidden="true" />
+      ) : (
+        <Copy className="size-4" aria-hidden="true" />
+      )}
+      {copied ? 'Copied' : failed ? 'Copy failed' : 'Copy notes'}
+    </Button>
+  );
+}
+
+function TextPanel({
+  heading,
+  text,
+  rich = false,
+  title,
+  copyText,
+}: {
+  heading: string;
+  text: string;
+  rich?: boolean;
+  title?: string | null;
+  copyText?: string;
+}) {
   return (
     <section aria-label={heading} className="rounded-lg border border-line bg-white p-6 md:p-8">
-      <h2 className="font-display text-h2 font-semibold text-ink">{heading}</h2>
-      <p className="mt-4 max-w-prose text-body whitespace-pre-line text-ink">{text}</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h2 className="font-display text-h2 font-semibold text-ink">{heading}</h2>
+        {copyText && <CopyNotesButton text={copyText} />}
+      </div>
+      {rich ? (
+        <StructuredNotesText text={text} title={title} />
+      ) : (
+        <p className="mt-4 max-w-prose text-body whitespace-pre-line text-ink">{text}</p>
+      )}
     </section>
   );
 }
@@ -211,7 +267,18 @@ export function NoteDetail() {
       {note.notesStatus === 'COMPLETED' && (
         <div className="mt-8 space-y-6">
           {note.generatedNotes && (
-            <TextPanel heading="Structured notes" text={note.generatedNotes} />
+            <TextPanel
+              heading="Structured notes"
+              text={note.generatedNotes}
+              rich
+              title={generatedTitle}
+              copyText={
+                generatedTitle &&
+                !note.generatedNotes.trimStart().toLowerCase().startsWith(generatedTitle.toLowerCase())
+                  ? `${generatedTitle}\n\n${note.generatedNotes}`
+                  : note.generatedNotes
+              }
+            />
           )}
           {note.notes && <TextPanel heading="Your notes" text={note.notes} />}
           {note.transcription && (
