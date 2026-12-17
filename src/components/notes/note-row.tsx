@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { FileAudio } from 'lucide-react';
 import type { NoteWithFile } from '@/lib/api/types';
-import { formatDateTime, formatLanguage } from '@/lib/format';
+import { formatDateTime } from '@/lib/format';
+import { LanguageBadge } from '@/components/ui/language-badge';
 import { StatusBadge } from './status-badge';
 
 /** Editorial list row (SKILL.md section 6): icon tile, title link, real metadata. */
@@ -38,9 +39,9 @@ export function NoteRow({ note }: { note: NoteWithFile }) {
         ) : statusHint ? (
           <span className="mt-0.5 block truncate text-small text-muted">{statusHint}</span>
         ) : null}
-        <span className="mt-0.5 block truncate text-small text-muted">
-          {formatDateTime(note.createdAt)}
-          {note.detectedLanguage ? ` · ${formatLanguage(note.detectedLanguage)}` : ''}
+        <span className="mt-0.5 flex flex-wrap items-center gap-2 text-small text-muted">
+          <span className="truncate">{formatDateTime(note.createdAt)}</span>
+          {note.detectedLanguage ? <LanguageBadge code={note.detectedLanguage} /> : null}
         </span>
       </span>
       <StatusBadge status={note.notesStatus} />

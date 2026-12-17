@@ -8,8 +8,9 @@ import { ArrowLeft, Check, Copy, FileAudio, LoaderCircle, RotateCcw, Trash2, XCi
 import { ApiError } from '@/lib/api/client';
 import { getFileSignedUrl } from '@/lib/api/files';
 import { deleteNote, getNote, retryNote } from '@/lib/api/notes';
-import { formatDateTime, formatLanguage } from '@/lib/format';
+import { formatDateTime } from '@/lib/format';
 import { Button } from '@/components/ui/button';
+import { LanguageBadge } from '@/components/ui/language-badge';
 import { StatusBadge } from '@/components/notes/status-badge';
 import { StructuredNotesText } from '@/components/notes/structured-notes-text';
 
@@ -180,11 +181,7 @@ export function NoteDetail() {
   const signedUrl = signedUrlQuery.data?.signedURL ?? null;
   const generatedTitle = note.title?.trim();
   const title = generatedTitle ? generatedTitle : note.originalFilename.replace(/\.[^.]+$/, '');
-  const metadata = [
-    generatedTitle ? note.originalFilename : null,
-    note.detectedLanguage ? formatLanguage(note.detectedLanguage) : null,
-    formatDateTime(note.createdAt),
-  ]
+  const metadata = [generatedTitle ? note.originalFilename : null, formatDateTime(note.createdAt)]
     .filter(Boolean)
     .join(' · ');
 
@@ -206,7 +203,10 @@ export function NoteDetail() {
           <h1 className="font-display text-h2 font-semibold break-words text-ink">{title}</h1>
           <p className="mt-1.5 text-small text-muted">{metadata}</p>
         </div>
-        <StatusBadge status={note.notesStatus} />
+        <span className="flex shrink-0 flex-col items-end gap-2">
+          <StatusBadge status={note.notesStatus} />
+          {note.detectedLanguage ? <LanguageBadge code={note.detectedLanguage} /> : null}
+        </span>
       </div>
 
       {(note.notesStatus === 'IN_QUEUE' || note.notesStatus === 'PROCESSING') && (

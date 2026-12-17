@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { LoaderCircle, Mic, Square, X } from 'lucide-react';
 import { requestLiveTicket } from '@/lib/api/live';
-import { formatLanguage } from '@/lib/format';
 import { API_BASE_URL } from '@/lib/site';
 import { Button } from '@/components/ui/button';
+import { LanguageBadge } from '@/components/ui/language-badge';
 
 type Phase = 'idle' | 'requesting' | 'recording' | 'stopping' | 'done' | 'error';
 
@@ -274,11 +274,7 @@ export function LiveRecorder() {
         <div className="mt-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-h3 font-semibold text-ink">Live transcript</h2>
-            {detectedLanguage && (
-              <span className="rounded-md bg-mist px-2.5 py-1 text-small font-semibold text-primary">
-                {formatLanguage(detectedLanguage)}
-              </span>
-            )}
+            {detectedLanguage && <LanguageBadge code={detectedLanguage} />}
           </div>
           <div className="mt-3 min-h-40 rounded-lg border border-line bg-paper p-5">
             {finals.length === 0 && !interim ? (
