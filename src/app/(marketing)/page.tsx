@@ -41,13 +41,18 @@ export default function HomePage() {
         <div className="max-w-3xl">
           <p className="eyebrow">What v2data does</p>
           <h2 id="features-heading" className="mt-4 font-display text-h2 font-semibold text-ink">
-            Upload, transcribe, then read the notes
+            Record, transcribe, then read the notes
           </h2>
           <p className="mt-4 text-lead text-muted">
-            Three parts of one flow, from a recording file to notes you can use.
+            Two ways to start, and one finished result: a transcript with clear, titled
+            notes.
           </p>
         </div>
-        <FeaturesGrid items={FEATURES.slice(0, 3)} />
+        <FeaturesGrid
+          items={FEATURES.filter((feature) =>
+            ['Upload a recording', 'Record live', 'Notes you can scan'].includes(feature.title),
+          )}
+        />
         <div className="mt-10">
           <Button href="/features" variant="text">
             See all features
@@ -65,8 +70,8 @@ export default function HomePage() {
               Free while v2data is in beta
             </h2>
             <p className="mt-4 text-lead text-muted">
-              Create an account, verify your email, and upload recordings at no cost during
-              beta. No payment details are collected.
+              Create an account, verify your email, and upload or record live at no cost
+              during beta. No payment details are collected.
             </p>
           </div>
           <PricingPanel />

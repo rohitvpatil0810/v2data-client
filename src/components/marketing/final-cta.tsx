@@ -9,7 +9,8 @@ export function FinalCta() {
           Your next recording could already be notes.
         </h2>
         <p className="mt-4 text-lead text-paper/80">
-          Create a free beta account, verify your email, and upload your first recording.
+          Create a free beta account, verify your email, and record or upload your first
+          recording.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Button

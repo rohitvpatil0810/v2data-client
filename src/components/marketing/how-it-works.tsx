@@ -3,8 +3,8 @@ import { Section } from '@/components/ui/section';
 const steps = [
   {
     step: 'Step 1',
-    title: 'Upload a recording',
-    body: 'Choose an audio file from your device. It is saved privately to your account.',
+    title: 'Upload or record live',
+    body: 'Choose an audio file from your device, or record yourself speaking and watch the words appear as you go. It is saved privately to your account.',
   },
   {
     step: 'Step 2',
@@ -24,7 +24,7 @@ export function HowItWorks() {
       <div className="max-w-3xl">
         <p className="eyebrow">How it works</p>
         <h2 id="how-it-works-heading" className="mt-4 font-display text-h2 font-semibold text-ink">
-          Three steps, from file to notes
+          Three steps, from recording to notes
         </h2>
       </div>
 

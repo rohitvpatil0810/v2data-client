@@ -6,7 +6,7 @@ import { Section } from '@/components/ui/section';
 export const metadata: Metadata = {
   title: 'Features',
   description:
-    'Upload audio recordings and get back a transcript, structured notes, and a summarized title, private to your account.',
+    'Upload audio recordings or record live and get back a transcript, structured notes, and a summarized title, private to your account.',
 };
 
 const handling = [
@@ -37,8 +37,8 @@ export default function FeaturesPage() {
             Everything between recording and notes
           </h1>
           <p className="mt-4 text-lead text-muted">
-            A simple workspace for recordings: upload audio, follow progress, and read
-            the finished notes.
+            A simple workspace for recordings: upload audio or record live, follow
+            progress, and read the finished notes.
           </p>
         </div>
       </Section>
@@ -59,7 +59,7 @@ export default function FeaturesPage() {
             </h2>
             <p className="mt-4 text-lead text-muted">
               Plain facts about storage, access, and deletion, stated before you upload
-              anything.
+              or record anything.
             </p>
           </div>
           <dl className="divide-y divide-line border-y border-line">

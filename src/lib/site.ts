@@ -1,6 +1,6 @@
 export const SITE_NAME = 'v2data';
 export const SITE_DESCRIPTION =
-  'Upload audio recordings and v2data transcribes them into structured notes you can read and search.';
+  'Upload a recording or record live, and v2data turns your words into structured notes you can read and search.';
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:8080/api';

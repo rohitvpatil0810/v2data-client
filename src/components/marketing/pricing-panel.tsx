@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 
 const included = [
   'Unlimited recordings while in beta',
+  'Live recording with on-screen transcript',
   'Transcription and structured notes',
   'Original recording playback',
   'Email-verified account',

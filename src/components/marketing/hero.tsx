@@ -1,9 +1,9 @@
-import { CheckCircle2, FileAudio } from 'lucide-react';
+import { CheckCircle2, FileAudio, Mic } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Section } from '@/components/ui/section';
 
 const facts = [
-  { label: 'You provide', value: 'An audio recording' },
+  { label: 'You provide', value: 'A recording file, or your live voice' },
   { label: 'You get', value: 'A transcript, structured notes, and a title' },
   { label: 'Privacy', value: 'Only you can access your recordings' },
 ] as const;
@@ -24,13 +24,15 @@ export function Hero() {
             Recordings, turned into clear notes.
           </h1>
           <p className="mt-6 max-w-prose text-lead text-muted">
-            Upload an audio recording and v2data transcribes it, then structures the words
-            into notes you can read and search.
+            Upload an audio recording, or record live and watch the words appear as you
+            speak. Either way, v2data turns them into structured notes you can read and
+            search.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Button href="/register">Upload a recording</Button>
-            <Button href="/#how-it-works" variant="secondary">
-              See how it works
+            <Button href="/register" variant="secondary">
+              <Mic className="size-4" aria-hidden="true" />
+              Record live
             </Button>
           </div>
         </div>

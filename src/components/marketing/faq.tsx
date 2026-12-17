@@ -12,6 +12,11 @@ const faqs = [
       'It depends on the length of the recording and how busy transcription is. Your note shows whether it is waiting, being transcribed, ready, or failed, and updates while work is running.',
   },
   {
+    question: 'Can I record live instead of uploading?',
+    answer:
+      'Yes. Open Record live, allow microphone access, and start speaking. The words appear on screen while you record. When you stop, v2data prepares the title and structured notes, and saves the recording with the note, just like an upload.',
+  },
+  {
     question: 'Which audio files can I upload?',
     answer:
       'Any audio file your browser can select, such as a recording from your phone or computer. Files that are not audio are turned away before processing starts.',

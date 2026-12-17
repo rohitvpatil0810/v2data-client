@@ -3,6 +3,7 @@ import {
   Hourglass,
   ListChecks,
   MailCheck,
+  Mic,
   ShieldCheck,
   Upload,
   type LucideIcon,
@@ -19,6 +20,11 @@ export const FEATURES: readonly Feature[] = [
     title: 'Upload a recording',
     body: 'Choose an audio file from your device and upload it here. You will see progress while it uploads.',
     icon: Upload,
+  },
+  {
+    title: 'Record live',
+    body: 'Speak into your microphone and watch the words appear on screen as you talk. When you finish, the recording, transcript, title, and notes are saved together.',
+    icon: Mic,
   },
   {
     title: 'From speech to text',
