@@ -250,10 +250,51 @@ export function LiveRecorder() {
             )}
             {PHASE_LABELS[phase]}
           </p>
-          <p className="font-display text-body font-semibold text-muted tabular-nums">
-            {formatElapsed(elapsedSec)}
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p className="font-display text-body font-semibold text-muted tabular-nums">
+              {formatElapsed(elapsedSec)}
+            </p>
+            {(phase === 'idle' || phase === 'error') && (
+              <Button type="button" onClick={start}>
+                <Mic className="size-4" aria-hidden="true" />
+                Start recording
+              </Button>
+            )}
+            {phase === 'requesting' && (
+              <Button type="button" disabled aria-busy="true">
+                <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />
+                Starting…
+              </Button>
+            )}
+            {phase === 'recording' && (
+              <>
+                <Button type="button" onClick={stop}>
+                  <Square className="size-4" aria-hidden="true" />
+                  Stop and generate notes
+                </Button>
+                <Button type="button" variant="secondary" onClick={cancel}>
+                  <X className="size-4" aria-hidden="true" />
+                  Cancel
+                </Button>
+              </>
+            )}
+            {phase === 'stopping' && (
+              <Button type="button" disabled aria-busy="true">
+                <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />
+                Finishing…
+              </Button>
+            )}
+          </div>
         </div>
+
+        {errorMessage && (
+          <p
+            role="alert"
+            className="mt-5 rounded-md border border-line-strong bg-white px-4 py-3 text-small font-medium text-ink"
+          >
+            {errorMessage}
+          </p>
+        )}
 
         <div className="mt-5">
           <div className="flex items-center justify-between">
@@ -292,47 +333,6 @@ export function LiveRecorder() {
           </div>
         </div>
 
-        {errorMessage && (
-          <p
-            role="alert"
-            className="mt-5 rounded-md border border-line-strong bg-white px-4 py-3 text-small font-medium text-ink"
-          >
-            {errorMessage}
-          </p>
-        )}
-
-        <div className="mt-6 flex flex-wrap gap-4">
-          {(phase === 'idle' || phase === 'error') && (
-            <Button type="button" onClick={start}>
-              <Mic className="size-4" aria-hidden="true" />
-              Start recording
-            </Button>
-          )}
-          {phase === 'requesting' && (
-            <Button type="button" disabled aria-busy="true">
-              <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />
-              Starting…
-            </Button>
-          )}
-          {phase === 'recording' && (
-            <>
-              <Button type="button" onClick={stop}>
-                <Square className="size-4" aria-hidden="true" />
-                Stop and generate notes
-              </Button>
-              <Button type="button" variant="secondary" onClick={cancel}>
-                <X className="size-4" aria-hidden="true" />
-                Cancel
-              </Button>
-            </>
-          )}
-          {phase === 'stopping' && (
-            <Button type="button" disabled aria-busy="true">
-              <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />
-              Finishing…
-            </Button>
-          )}
-        </div>
       </section>
 
       <p className="mt-4 text-small text-muted">
