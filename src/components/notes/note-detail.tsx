@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/notes/status-badge';
 import { StructuredNotesText } from '@/components/notes/structured-notes-text';
 
-function CopyNotesButton({ text }: { text: string }) {
+function CopyTextButton({ text, label }: { text: string; label: string }) {
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -44,7 +44,7 @@ function CopyNotesButton({ text }: { text: string }) {
       ) : (
         <Copy className="size-4" aria-hidden="true" />
       )}
-      {copied ? 'Copied' : failed ? 'Copy failed' : 'Copy notes'}
+      {copied ? 'Copied' : failed ? 'Copy failed' : `Copy ${label}`}
     </Button>
   );
 }
@@ -66,7 +66,7 @@ function TextPanel({
     <section aria-label={heading} className="rounded-lg border border-line bg-white p-6 md:p-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h2 className="font-display text-h2 font-semibold text-ink">{heading}</h2>
-        {copyText && <CopyNotesButton text={copyText} />}
+        {copyText && <CopyTextButton text={copyText} label="notes" />}
       </div>
       {rich ? (
         <StructuredNotesText text={text} title={title} />
@@ -283,14 +283,17 @@ export function NoteDetail() {
           {note.notes && <TextPanel heading="Your notes" text={note.notes} />}
           {note.transcription && (
             <section aria-label="Transcript" className="rounded-lg border border-line bg-white p-6 md:p-8">
-              <details>
-                <summary className="cursor-pointer font-display text-h3 font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                  Transcript
-                </summary>
-                <p className="mt-4 max-w-prose text-body whitespace-pre-line text-ink">
-                  {note.transcription}
-                </p>
-              </details>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <details className="min-w-0 flex-1">
+                  <summary className="cursor-pointer font-display text-h3 font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    Transcript
+                  </summary>
+                  <p className="mt-4 max-w-prose text-body whitespace-pre-line text-ink">
+                    {note.transcription}
+                  </p>
+                </details>
+                <CopyTextButton text={note.transcription} label="transcript" />
+              </div>
             </section>
           )}
         </div>
