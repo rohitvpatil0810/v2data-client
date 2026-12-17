@@ -144,7 +144,6 @@ export function LiveRecorder() {
     setPhase('requesting');
 
     try {
-      const { ticket } = await requestLiveTicket();
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       });
@@ -171,6 +170,9 @@ export function LiveRecorder() {
       source.connect(node);
       node.connect(audioContext.destination);
 
+      // Fetch the ticket last: it expires in 2 minutes and must not be
+      // spent waiting on microphone permission or audio setup above.
+      const { ticket } = await requestLiveTicket();
       const wsBase = API_BASE_URL.replace(/^http/, 'ws');
       const socket = new WebSocket(`${wsBase}/ws/live?ticket=${encodeURIComponent(ticket)}`);
       socket.binaryType = 'arraybuffer';
