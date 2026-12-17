@@ -3,13 +3,14 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LoaderCircle, LogOut, Menu, NotebookText, Upload, X } from 'lucide-react';
+import { LoaderCircle, LogOut, Menu, Mic, NotebookText, Upload, X } from 'lucide-react';
 import { useAuth } from '@/lib/auth/auth-provider';
 import { Logo } from '@/components/ui/logo';
 import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
   { href: '/dashboard', label: 'Notes', icon: NotebookText },
+  { href: '/dashboard/record', label: 'Record live', icon: Mic },
   { href: '/dashboard/upload', label: 'Upload recording', icon: Upload },
 ] as const;
 
