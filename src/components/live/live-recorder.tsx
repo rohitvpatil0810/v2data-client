@@ -74,7 +74,7 @@ export function LiveRecorder() {
   };
 
   useEffect(() => {
-    if (phase !== 'recording' && phase !== 'stopping') return;
+    if (phase !== 'recording') return;
     const timer = setInterval(() => {
       setElapsedSec(Math.floor((Date.now() - startedAtRef.current) / 1000));
     }, 500);
@@ -205,6 +205,11 @@ export function LiveRecorder() {
   };
 
   const stop = () => {
+    // Freeze the recording clock at the stop moment; finishing may take a
+    // few seconds while notes generate and should not inflate the duration.
+    if (startedAtRef.current > 0) {
+      setElapsedSec(Math.floor((Date.now() - startedAtRef.current) / 1000));
+    }
     setPhase('stopping');
     cleanupAudio();
     if (socketRef.current?.readyState === WebSocket.OPEN) {
