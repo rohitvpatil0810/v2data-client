@@ -4,7 +4,7 @@ import { Suspense, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-import { FileAudio, Search, Upload } from 'lucide-react';
+import { FileAudio, Mic, Search, Upload } from 'lucide-react';
 import { getNotesPage } from '@/lib/api/notes';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -100,6 +100,10 @@ function DashboardContent() {
           <Button href="/dashboard/upload">
             <Upload className="size-4" aria-hidden="true" />
             Upload recording
+          </Button>
+          <Button href="/dashboard/record" variant="secondary">
+            <Mic className="size-4" aria-hidden="true" />
+            Record live
           </Button>
         </div>
       </div>
