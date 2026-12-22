@@ -17,11 +17,20 @@ export const metadata: Metadata = {
     title: `${SITE_NAME}: Voice to structured notes`,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME}: Voice to structured notes`,
+      },
+    ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: `${SITE_NAME}: Voice to structured notes`,
     description: SITE_DESCRIPTION,
+    images: ['/og-image.png'],
   },
   robots: {
     index: true,
