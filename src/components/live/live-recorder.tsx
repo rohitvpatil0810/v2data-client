@@ -241,6 +241,20 @@ export function LiveRecorder() {
         Speak naturally. Your words will be transcribed while you record, and structured
         notes will be ready when you stop.
       </p>
+      <p className="mt-3 max-w-prose text-small text-muted">
+        Notes generation depends on upstream transcription services we do not control. This
+        hobby side project has no plan limits of its own, but upstream usage limits may
+        cause generation to fail or become unavailable at times, so we cannot guarantee
+        every recording will be processed successfully. We are sorry for any inconvenience.
+        You are welcome to try things out, and suggestions can be sent to{' '}
+        <a
+          href="https://rohitpatil.net/#contact"
+          className="font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          rohitpatil.net/#contact
+        </a>
+        .
+      </p>
 
       <section aria-label="Live recorder" className="mt-8 rounded-lg border border-line bg-white p-6 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">

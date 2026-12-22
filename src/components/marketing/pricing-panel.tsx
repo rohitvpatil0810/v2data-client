@@ -2,7 +2,6 @@ import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const included = [
-  'Unlimited recordings while in beta',
   'Live recording with on-screen transcript',
   'Transcription and structured notes',
   'Original recording playback',
@@ -31,6 +30,21 @@ export function PricingPanel() {
       <p className="mt-4 text-small text-muted">
         Paid plans, if introduced, will be announced on this page before they apply. No
         payment details are collected in beta.
+      </p>
+      <p className="mt-4 text-small text-muted">
+        While in beta, v2data has no plan limits of its own. Notes generation is best
+        effort, though: it depends on upstream transcription services we do not control,
+        and their usage limits may cause generation to fail or become unavailable at
+        times. We cannot guarantee every recording will be processed successfully, and we
+        are sorry for any inconvenience. You are welcome to try v2data, and suggestions
+        can be sent to{' '}
+        <a
+          href="https://rohitpatil.net/#contact"
+          className="font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          rohitpatil.net/#contact
+        </a>
+        .
       </p>
     </div>
   );

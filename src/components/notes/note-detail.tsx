@@ -239,6 +239,18 @@ export function NoteDetail() {
             normally, then upload it again. If it keeps failing, try a shorter or
             different recording.
           </p>
+          <p className="mt-3 text-small text-muted">
+            Notes generation is best effort because it depends on upstream transcription
+            services we do not control, so we cannot guarantee every recording will
+            succeed. We are sorry for any inconvenience. Suggestions are welcome at{' '}
+            <a
+              href="https://rohitpatil.net/#contact"
+              className="font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              rohitpatil.net/#contact
+            </a>
+            .
+          </p>
           {retryError && (
             <p role="alert" className="mt-4 text-small font-medium text-ink">
               {retryError}
