@@ -11,6 +11,7 @@ import { uploadAudio } from '@/lib/api/files';
 import { createNotesRequest } from '@/lib/api/notes';
 import { handleApiError } from '@/lib/form-errors';
 import { formatFileSize } from '@/lib/format';
+import { AvailabilityNotice } from '@/components/ui/availability-notice';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
@@ -93,20 +94,7 @@ export default function UploadPage() {
         Audio only. We will transcribe your recording and turn it into structured notes you
         can read and search.
       </p>
-      <p className="mt-4 max-w-prose text-small text-muted">
-        Notes generation depends on upstream transcription services we do not control. This
-        hobby side project has no plan limits of its own, but upstream usage limits may
-        cause generation to fail or become unavailable at times, so we cannot guarantee
-        every recording will be processed successfully. We are sorry for any inconvenience.
-        You are welcome to try things out, and suggestions can be sent to{' '}
-        <a
-          href="https://rohitpatil.net/#contact"
-          className="font-semibold text-primary underline-offset-4 hover:underline"
-        >
-          rohitpatil.net/#contact
-        </a>
-        .
-      </p>
+      <AvailabilityNotice className="mt-4 max-w-prose" />
 
       {serverError && (
         <p

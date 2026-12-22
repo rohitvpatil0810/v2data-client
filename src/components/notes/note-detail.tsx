@@ -9,6 +9,7 @@ import { ApiError } from '@/lib/api/client';
 import { getFileSignedUrl } from '@/lib/api/files';
 import { deleteNote, getNote, retryNote } from '@/lib/api/notes';
 import { formatDateTime } from '@/lib/format';
+import { AvailabilityNotice } from '@/components/ui/availability-notice';
 import { Button } from '@/components/ui/button';
 import { LanguageBadge } from '@/components/ui/language-badge';
 import { StatusBadge } from '@/components/notes/status-badge';
@@ -239,18 +240,7 @@ export function NoteDetail() {
             normally, then upload it again. If it keeps failing, try a shorter or
             different recording.
           </p>
-          <p className="mt-3 text-small text-muted">
-            Notes generation is best effort because it depends on upstream transcription
-            services we do not control, so we cannot guarantee every recording will
-            succeed. We are sorry for any inconvenience. Suggestions are welcome at{' '}
-            <a
-              href="https://rohitpatil.net/#contact"
-              className="font-semibold text-primary underline-offset-4 hover:underline"
-            >
-              rohitpatil.net/#contact
-            </a>
-            .
-          </p>
+          <AvailabilityNotice variant="compact" className="mt-3" />
           {retryError && (
             <p role="alert" className="mt-4 text-small font-medium text-ink">
               {retryError}
